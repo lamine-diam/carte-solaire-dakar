@@ -54,7 +54,7 @@
         }
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[14.431001180084525,-17.65453768714072],[15.111843414106858,-16.690011188942417]]);
+        }).fitBounds([[14.18528649858743,-17.822549927608765],[15.285248592060636,-16.264270295188393]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -136,6 +136,19 @@
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
         }
+        map.createPane('pane_ESRITopo_0');
+        map.getPane('pane_ESRITopo_0').style.zIndex = 400;
+        var layer_ESRITopo_0 = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+            pane: 'pane_ESRITopo_0',
+            opacity: 1.0,
+            attribution: '',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 20
+        });
+        layer_ESRITopo_0;
+        map.addLayer(layer_ESRITopo_0);
         function pop_ProductionsolaireestimeMWhan_1(feature, layer) {
             layer.on({
                 mouseout: function(e) {
@@ -260,7 +273,8 @@
         bounds_group.addLayer(layer_ProductionsolaireestimeMWhan_1);
         map.addLayer(layer_ProductionsolaireestimeMWhan_1);
         var overlaysTree = [
-            {label: 'Production solaire estimée (MWh/an)<br /><table><tr><td style="text-align: center;"><img src="legend/ProductionsolaireestimeMWhan_1_0500000.png" /></td><td>0 - 50000</td></tr><tr><td style="text-align: center;"><img src="legend/ProductionsolaireestimeMWhan_1_500002500001.png" /></td><td>50000 - 250000</td></tr><tr><td style="text-align: center;"><img src="legend/ProductionsolaireestimeMWhan_1_2500004000002.png" /></td><td>250000 - 400000</td></tr><tr><td style="text-align: center;"><img src="legend/ProductionsolaireestimeMWhan_1_4000005500003.png" /></td><td>400000 - 550000</td></tr></table>', layer: layer_ProductionsolaireestimeMWhan_1},]
+            {label: 'Production solaire estimée (MWh/an)<br /><table><tr><td style="text-align: center;"><img src="legend/ProductionsolaireestimeMWhan_1_0500000.png" /></td><td>0 - 50000</td></tr><tr><td style="text-align: center;"><img src="legend/ProductionsolaireestimeMWhan_1_500002500001.png" /></td><td>50000 - 250000</td></tr><tr><td style="text-align: center;"><img src="legend/ProductionsolaireestimeMWhan_1_2500004000002.png" /></td><td>250000 - 400000</td></tr><tr><td style="text-align: center;"><img src="legend/ProductionsolaireestimeMWhan_1_4000005500003.png" /></td><td>400000 - 550000</td></tr></table>', layer: layer_ProductionsolaireestimeMWhan_1},
+            {label: "ESRI Topo", layer: layer_ESRITopo_0},]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
